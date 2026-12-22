@@ -1,0 +1,16 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+flaglab:
+  cache:
+    max-size: 1000
+    ttl-seconds: 60
+  ingestion:
+    queue-capacity: 10000
+    batch-size: 50
+    flush-interval-ms: 100

@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: flaglab-postgres
+    environment:
+      POSTGRES_DB: flaglab
+      POSTGRES_USER: flaglab
+      POSTGRES_PASSWORD: flaglab
+    ports:
+      - "5432:5432"
+    volumes:
+      - flaglab_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flaglab -d flaglab"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    profiles: ["app"]
+    build: .
+    container_name: flaglab-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/flaglab
+      SPRING_DATASOURCE_USERNAME: flaglab
+      SPRING_DATASOURCE_PASSWORD: flaglab
+
+volumes:
+  flaglab_pg:

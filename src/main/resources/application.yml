@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: flaglab
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/flaglab}
+    username: ${SPRING_DATASOURCE_USERNAME:flaglab}
+    password: ${SPRING_DATASOURCE_PASSWORD:flaglab}
+    hikari:
+      maximum-pool-size: 16
+      minimum-idle: 4
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        default_batch_fetch_size: 32
+  flyway:
+    enabled: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+  metrics:
+    tags:
+      application: flaglab
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+flaglab:
+  cache:
+    max-size: 10000
+    ttl-seconds: 300
+  ingestion:
+    queue-capacity: 50000
+    batch-size: 500
+    flush-interval-ms: 250

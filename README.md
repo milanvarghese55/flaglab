@@ -2,6 +2,10 @@
 
 FlagLab is a production-style feature flag and A/B experimentation engine. It assigns users to variants with deterministic hashing, evaluates targeting rules in process, ingests exposure and conversion events through a bounded JDBC batch pipeline, and computes experiment results with a pure-Java statistics engine.
 
+![FlagLab live API demo](docs/demo.gif)
+
+*Live local demo: create a targeted flag, raise rollout, evaluate users deterministically, ingest events, and review documented k6 throughput.*
+
 This repository is a backend portfolio project: Java 21, Spring Boot 3, PostgreSQL, Flyway, Testcontainers, and k6.
 
 ## Architecture
